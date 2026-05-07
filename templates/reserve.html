@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Reserve a Seat</title>
+    </head>
+    <body>
+
+        <h1>Reserve a Seat</h1>
+
+        <a href="{{ url_for('index') }}">Main Menu</a>
+
+        {% if error %}
+            <p style="color: red;">
+                <strong>{{ error }}</strong>
+            </p>
+        {% endif %}
+
+        {% if success %}
+            <p style="color: green;">
+                <strong>{{ success }}</strong>
+            </p>
+        {% endif %}
+
+        <h2>Flight Seating Chart</h2>
+
+        <p>
+            <strong>X = Reserved Seat</strong>
+            &nbsp;&nbsp;
+            <strong>O = Available Seat</strong>
+        </p>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th></th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+            </tr>
+
+            {% for row in range(12) %}
+            <tr>
+                <th>{{ row + 1 }}</th>
+
+                {% for col in range(4) %}
+                    <td>{{ chart[row][col] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2>Reservation Form</h2>
+
+        <form method="POST">
+
+            <label>First Name:</label>
+            <input type="text" name="first_name" required>
+
+            <br><br>
+
+            <label>Last Name:</label>
+            <input type="text" name="last_name" required>
+
+            <br><br>
+
+            <label>Seat Row:</label>
+            <select name="seat_row" required>
+                <option value="">Select Row</option>
+
+                {% for row in range(1, 13) %}
+                    <option value="{{ row }}">{{ row }}</option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label>Seat Column:</label>
+            <select name="seat_column" required>
+                <option value="">Select Seat</option>
+
+                {% for col in range(1, 5) %}
+                    <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <button type="submit">
+                Reserve Seat
+            </button>
+
+        </form>
+
+    </body>
+</html>

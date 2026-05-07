@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Reservation Confirmation</title>
+    </head>
+    <body>
+        <h1>Reservation Successful</h1>
+
+        <p><strong>Passenger:</strong> {{ passenger_name }}</p>
+        <p><strong>Seat Row:</strong> {{ seat_row }}</p>
+        <p><strong>Seat Column:</strong> {{ seat_column }}</p>
+        <p><strong>E-Ticket Number:</strong> {{ ticket_number }}</p>
+
+        <a href="{{ url_for('index') }}">Main Menu</a>
+    </body>
+</html>

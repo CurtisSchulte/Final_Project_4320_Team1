@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bus Reservation System</title>
+    </head>
+    <body>
+
+        <h1>Bus Reservation System</h1>
+
+        <p>Please choose an option:</p>
+
+        <form id="menuForm">
+
+            <select id="menuSelect">
+
+                <option value="">
+                    Select an Option
+                </option>
+
+                <option value="{{ url_for('reserve') }}">
+                    Reserve a Seat
+                </option>
+
+                <option value="{{ url_for('admin_login') }}">
+                    Admin Login
+                </option>
+
+            </select>
+
+            <button type="button" onclick="goToPage()">
+                Go
+            </button>
+
+        </form>
+
+        <p id="errorMessage" style="color: red;"></p>
+
+        <script>
+
+            function goToPage() {
+
+                const selectedPage =
+                    document.getElementById("menuSelect").value;
+
+                const errorMessage =
+                    document.getElementById("errorMessage");
+
+                if (selectedPage === "") {
+
+                    errorMessage.innerHTML =
+                        "Please select an option from the dropdown menu.";
+
+                    return;
+                }
+
+                window.location.href = selectedPage;
+            }
+
+        </script>
+
+    </body>
+</html>

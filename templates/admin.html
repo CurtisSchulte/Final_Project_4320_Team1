@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin Portal</title>
+    </head>
+    <body>
+
+        <h1>Admin Portal</h1>
+
+        <a href="{{ url_for('index') }}">Main Menu</a>
+
+        {% if logged_in %}
+            |
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+            <h2>Flight Seating Chart</h2>
+
+            <p>
+                <strong>X = Reserved Seat</strong>
+                &nbsp;&nbsp;
+                <strong>O = Available Seat</strong>
+            </p>
+
+            <table border="1" cellpadding="10">
+
+                <tr>
+                    <th></th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                </tr>
+
+                {% for row in range(12) %}
+                <tr>
+
+                    <th>{{ row + 1 }}</th>
+
+                    {% for col in range(4) %}
+                        <td>{{ chart[row][col] }}</td>
+                    {% endfor %}
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+            <h2>Total Sales</h2>
+
+            <p>${{ total_sales }}</p>
+
+            <h2>Reservations</h2>
+
+            <table border="1" cellpadding="10">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Seat Row</th>
+                    <th>Seat Column</th>
+                    <th>E-Ticket Number</th>
+                    <th>Delete</th>
+                </tr>
+
+                {% for reservation in reservations %}
+                <tr>
+
+                    <td>{{ reservation.passengerName }}</td>
+
+                    <td>{{ reservation.seatRow + 1 }}</td>
+
+                    <td>{{ reservation.seatColumn + 1 }}</td>
+
+                    <td>{{ reservation.eTicketNumber }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('delete_reservation', reservation_id=reservation.id) }}">
+
+                            <button type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        {% endif %}
+
+        <hr>
+
+        <h2>Admin Login</h2>
+
+        {% if error %}
+            <p style="color: red;">
+                <strong>{{ error }}</strong>
+            </p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <br><br>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+
+            <br><br>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </body>
+</html>
